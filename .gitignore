@@ -1,0 +1,10 @@
+# Aus Terraria gelesene Rohdaten und Bilder (Re-Logic)
+src/gamedata/
+src/sprites/
+src/img/
+src/font.json
+# Nur lokal
+Terraria-Yoyo-Progress-Tracker-DE-EN.html
+CLAUDE.md
+.claude/
+__pycache__/

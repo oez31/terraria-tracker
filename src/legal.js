@@ -1,0 +1,17 @@
+/* ---------- Fußzeile und rechtliche Hinweise ---------- */
+const REPO='https://github.com/oez31/terraria-tracker';
+function foot(){
+  $('#foot').innerHTML=`<div class="panel"><p>${t('Inoffizielles Fanprojekt zur Unterhaltung, nicht mit Re-Logic verbunden. Mit KI erstellt.','Unofficial fan project for entertainment, not affiliated with Re-Logic. Made with AI.')}</p><button class="link" data-a="legal" data-k="legal">${t('Hinweise & Datenschutz','Legal & privacy')}</button></div>`;
+}
+A.legal=()=>{
+  const link=(u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`;
+  const s=[
+    [t('Fanprojekt','Fan project'),t('Privates, nicht kommerzielles Projekt zur Unterhaltung. Es wird von Re-Logic weder betrieben noch unterstützt oder geprüft. Terraria sowie Namen, Grafiken, Schrift, Spieltexte und Spieldaten gehören Re-Logic und den jeweiligen Rechteinhabern.','Private, non-commercial project for entertainment. It is not run, endorsed or reviewed by Re-Logic. Terraria and its names, graphics, font, game text and game data belong to Re-Logic and the respective rights holders.')],
+    [t('Mit KI erstellt','Made with AI'),t('Code, Gestaltung und Texte wurden größtenteils mit KI erstellt (Claude von Anthropic, frühere Fassung mit ChatGPT von OpenAI). Rezepte, Werte und Dropchancen stammen aus Terraria 1.4.6.2. Fundorte und Build-Empfehlungen beruhen auch auf Recherche, unter anderem im Terraria-Wiki.','Code, design and text were largely created with AI (Claude by Anthropic, an earlier version with ChatGPT by OpenAI). Recipes, stats and drop chances come from Terraria 1.4.6.2. Locations and build suggestions also rely on research, including the Terraria Wiki.')],
+    [t('Ohne Gewähr','No warranty'),t('Angaben können falsch oder veraltet sein. Sichere deinen Spielstand über den Export, denn gelöschte Browserdaten löschen auch deinen Fortschritt.','Information may be wrong or outdated. Back up your progress with the export, because clearing browser data also deletes it.')],
+    [t('Datenschutz','Privacy'),t('Dein Fortschritt, deine Notizen und Einstellungen bleiben im lokalen Speicher deines Browsers und werden nicht übertragen. Die Seite selbst nutzt keine Cookies, keine Statistik und keine Werbung und lädt nichts von anderen Anbietern. Wird sie über GitHub Pages aufgerufen, verarbeitet GitHub technische Daten wie deine IP-Adresse: ','Your progress, notes and settings stay in your browser\'s local storage and are not transmitted. The page itself uses no cookies, analytics or ads and loads nothing from other providers. When opened through GitHub Pages, GitHub processes technical data such as your IP address: ')+link('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',t('Datenschutzerklärung von GitHub','GitHub privacy statement'))+'.'],
+    [t('Lizenz','License'),t('Kein Open Source. Der eigene Code und die eigenen Texte dürfen ohne Erlaubnis nicht kopiert, verändert oder weiterverbreitet werden. Benutzen und Link teilen ist erlaubt. ','Not open source. The original code and text may not be copied, modified or redistributed without permission. Using the page and sharing the link is fine. ')+link(REPO+'/blob/main/LICENSE',t('Lizenztext','License text'))],
+    [t('Kontakt','Contact'),t('Fehler, Fragen oder Hinweise zu Rechten: ','Bugs, questions or rights concerns: ')+link(REPO+'/issues','GitHub Issues')],
+  ];
+  show(t('Hinweise','Legal'),`<div class="legal">${s.map(([h,b])=>`<h3>${h}</h3><p>${b}</p>`).join('')}</div>`);
+};
