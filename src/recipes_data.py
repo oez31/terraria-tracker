@@ -37,7 +37,6 @@ def recipe_data(I,N,R,D,GR,STN,warn):
     for i in range(1,6300):
         t=I[0].get(str(i),{}).get('createTile',-1)
         if t>=0:first.setdefault(t,i)
-    STN={k:v for k,v in STN.items() if k not in(247,283,304,305)}  # im Tracker (build.py ST) falsch zugeordnet, hier aus createTile
     ST={}
     for t in {r[2] for r in XR}:
         i=first.get(t,0) if t not in STN else 0
