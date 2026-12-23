@@ -207,5 +207,5 @@ print('\n'.join(warn));print(len(E),'Einträge',len(used),'Items',len(RO),'mit R
 if '--check' in sys.argv:sys.exit()
 j=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 rd=lambda f:open(f,encoding='utf8').read()
-h=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*APP*/',rd('app.js')).replace('/*DATA*/',j).replace('/*XDATA*/',json.dumps(X,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('/*LEGAL*/',rd('legal.js')).replace('/*RECIPES*/',rd('recipes.js'))
+h=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*APP*/',rd('app.js')).replace('/*DATA*/',j).replace('/*XDATA*/',json.dumps(X,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('/*CLOUD*/',rd('cloud.js')).replace('/*LEGAL*/',rd('legal.js')).replace('/*RECIPES*/',rd('recipes.js'))
 open('../index.html','w',encoding='utf8',newline='\n').write(h);print('index.html',len(h.encode())//1024,'KB')

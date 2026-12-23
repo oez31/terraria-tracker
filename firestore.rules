@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'github.com';
+    }
+    function valid() {
+      let x = request.resource.data;
+      return x.keys().hasOnly(['rev','time','data']) && x.rev is int &&
+        x.time is int && x.data is string && x.data.size() <= 900000;
+    }
+    match /saves/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && valid() && request.resource.data.rev == 1;
+      allow update: if owner(uid) && valid() && request.resource.data.rev == resource.data.rev + 1;
+      match /history/{slot} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && slot.matches('^([0-9]|1[0-9])$')
+          && valid() && request.resource.data == get(/databases/$(database)/documents/saves/$(uid)).data;
+      }
+    }
+  }
+}

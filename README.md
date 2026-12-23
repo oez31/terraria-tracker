@@ -19,7 +19,7 @@ Der Fortschritt bleibt im Browser. Zwischen Geräten lässt er sich per Export u
 
 ## Technik
 
-Eine einzelne HTML-Datei ohne Framework und ohne externe Anfragen. `src/` enthält JavaScript, CSS und die Python-Skripte, die `index.html` erzeugen. Die aus dem Spiel gelesenen Rohdaten und Bilder liegen nicht im Repository, deshalb lässt sich die Seite daraus allein nicht neu bauen.
+Eine einzelne HTML-Datei ohne Framework. Im Gastmodus werden keine externen Dienste nachgeladen. Optionale Synchronisierung siehe [Einrichtung](CLOUD.md). `src/` enthält JavaScript, CSS und die Python-Skripte, die `index.html` erzeugen. Die aus dem Spiel gelesenen Rohdaten und Bilder liegen nicht im Repository, deshalb lässt sich die Seite daraus allein nicht neu bauen.
 
 ## Mit KI erstellt
 

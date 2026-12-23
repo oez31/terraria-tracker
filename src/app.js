@@ -40,7 +40,7 @@ try{state=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(state?.profile
 catch{const n=fresh('Meine Welt');state={current:n.id,profiles:[n],lang:'de'};}
 function boot(){state.builds=(state.builds||[]).filter(validB);state.profiles.forEach(fix);lang=state.lang==='en'?'en':'de';p=state.profiles.find(x=>x.id===state.current)||state.profiles[0];state.current=p.id;if(!CLS.includes(p.cls)&&!state.builds.some(b=>b.id===p.cls))p.cls='y';}
 boot();
-function save(){state.lang=lang;try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true;}catch{if(storageOk)say(t('Speichern nicht möglich. Sichere deinen Stand über „Welt“ als Datei.','Could not save. Export your progress via "World".'),{c:'bad'});storageOk=false;}}
+function save(){state.lang=lang;try{cloud.saveLocal();storageOk=true;}catch{if(storageOk)say(t('Speichern nicht möglich. Sichere deinen Stand über „Welt“ als Datei.','Could not save. Export your progress via "World".'),{c:'bad'});storageOk=false;}}
 const li=()=>lang==='de'?0:1,t=(d,e)=>lang==='de'?d:e;
 
 /* ---------- Daten-Helfer ---------- */
@@ -367,7 +367,7 @@ const A={
   try:(id,n)=>{p.tries[id]=Math.max(0,(p.tries[id]||0)+ +n);save();render();},
   var:(k,n)=>{p.v[k]=((p.v[k]||0)+1)%+n;save();render();},vset:(id,k)=>{p.v[id]=+k;save();render();},
   style:v=>{p.build=v;save();render();},edit:()=>{ui.edit=!ui.edit;render();},
-  builds:buildsDlg,world:worldDlg,
+  builds:buildsDlg,world:worldDlg,cloud:cloud.panel,
   use:id=>{p.cls=id;ui.edit=false;ui.sel=null;save();$('#dlg').close();render();say(t('Aktiver Build: ','Active build: ')+bmeta(id).n,{i:isrc(bmeta(id).i)});},
   fork:id=>{const src=state.builds.find(b=>b.id===id),b=src?src.base:id;const c={id:uid(),name:t('Mein ','My ')+bmeta(id).n,base:b,slots:JSON.parse(JSON.stringify(src?src.slots:G.B[b].map((_,i)=>presetSlots(b,i))))};state.builds.push(c);p.cls=c.id;ui.view='gear';ui.edit=true;save();$('#dlg').close();render();ask(t('Wie soll dein Build heißen?','Name your build'),c.name,v=>{c.name=v;save();render();});},
   blank:b=>{const c={id:uid(),name:t('Mein Build','My build'),base:b,slots:Array.from({length:10},()=>[[],[],[],[]])};state.builds.push(c);p.cls=c.id;ui.view='gear';ui.edit=true;save();$('#dlg').close();render();ask(t('Wie soll dein Build heißen?','Name your build'),c.name,v=>{c.name=v;save();render();});},
@@ -396,10 +396,10 @@ function buildsDlg(){
 }
 function worldDlg(){
   const seg=(a,l,c)=>`<div class="seg">${l.map(([k,n])=>`<button class="btn" aria-pressed="${c===k}" data-a="${a}:${k}">${n}</button>`).join('')}</div>`;
-  show(t('Welt','World'),`<div class="dlist">${state.profiles.map(x=>`<button class="pick ${x===p?'on':''}" data-a="prof:${x.id}">${slot(isrc(bmeta(CLS.includes(x.cls)||state.builds.some(b=>b.id===x.cls)?x.cls:'y').i))}<span class="nm">${esc(x.name)}<small>${G.P[x.phase][li()]} · ${Object.values(x.done).filter(Boolean).length} ${t('Häkchen','ticks')}</small></span><span></span></button>`).join('')}</div>
+  show(t('Welt','World'),`${cloud.menu()}<div class="dlist">${state.profiles.map(x=>`<button class="pick ${x===p?'on':''}" data-a="prof:${x.id}">${slot(isrc(bmeta(CLS.includes(x.cls)||state.builds.some(b=>b.id===x.cls)?x.cls:'y').i))}<span class="nm">${esc(x.name)}<small>${G.P[x.phase][li()]} · ${Object.values(x.done).filter(Boolean).length} ${t('Häkchen','ticks')}</small></span><span></span></button>`).join('')}</div>
   <div class="seg"><button class="btn" data-a="newp">+ ${t('Neue Welt','New world')}</button><button class="btn" data-a="renp">${t('Umbenennen','Rename')}</button><button class="btn danger" data-a="delp">${t('Löschen','Delete')}</button></div>
   <div class="dlg-sec"><div class="field"><span>${t('Schwierigkeit','Difficulty')}</span>${seg('mode',[['Classic',t('Klassisch','Classic')],['Expert',t('Experte','Expert')],['Master',t('Meister','Master')]],p.mode)}</div><div class="field"><span>${t('Böses Biom','Evil biome')}</span>${seg('evil',[['R',t('Purpur','Crimson')],['C',t('Verderben','Corruption')],['B',t('Beide','Both')]],p.evil)}</div></div>
-  <div class="dlg-sec"><p style="color:var(--sub);font-weight:400;margin-bottom:10px">${t('Alles wird automatisch in diesem Browser gespeichert. Für einen anderen PC oder Browser sichere deinen Stand als Datei.','Everything is saved automatically in this browser. To move to another PC or browser, save your progress as a file.')}</p><div class="seg"><button class="btn gold" data-a="exp">${t('Sicherung speichern','Save backup')}</button><button class="btn" data-a="imp">${t('Sicherung laden','Load backup')}</button></div></div>`);
+  <div class="dlg-sec"><p style="color:var(--sub);font-weight:400;margin-bottom:10px">${t('Sichere deinen Fortschritt zusätzlich als Datei.','Keep an additional backup as a file.')}</p><div class="seg"><button class="btn gold" data-a="exp">${t('Sicherung speichern','Save backup')}</button><button class="btn" data-a="imp">${t('Sicherung laden','Load backup')}</button></div></div>`);
 }
 function ask(title,val,f){show(title,`<form id="askf"><label class="field"><input type="text" id="askv" maxlength="40" required value="${esc(val)}" aria-label="${esc(title)}"></label><div class="seg"><button class="btn gold">${t('Speichern','Save')}</button></div></form>`);$('#askv').select();$('#askf').onsubmit=e=>{e.preventDefault();const v=$('#askv').value.trim();if(!v)return;dlg.close();f(v);};}
 function sure(txt,f){show(t('Sicher?','Are you sure?'),`<p style="margin-bottom:16px">${esc(txt)}</p><div class="seg"><button class="btn danger" id="yes">${t('Löschen','Delete')}</button><button class="btn" data-a="cancel">${t('Abbrechen','Cancel')}</button></div>`);$('#yes').onclick=()=>{dlg.close();f();};}
@@ -441,4 +441,4 @@ $('#file').onchange=async ev=>{
     const fin=()=>{boot();ui.sel=null;ui.edit=false;save();dlg.close();render();say(t('Sicherung geladen.','Backup loaded.'),{c:'good'});};
   }catch{say(t('Diese Datei ist keine Tracker-Sicherung.','This file is not a tracker backup.'),{c:'bad'});}
 };
-addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{state=JSON.parse(e.newValue);boot();render();}catch{}}});
+addEventListener('storage',e=>{if(!cloud.linked()&&e.key===KEY&&e.newValue){try{state=JSON.parse(e.newValue);boot();render();}catch{}}});
