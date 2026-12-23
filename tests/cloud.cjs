@@ -1,7 +1,6 @@
 // Run with node tests/cloud.cjs. Mock transport, real save/sync code.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync('src/cloud.js','utf8')
-  .replace('const firebaseConfig = null;', 'const firebaseConfig = {};')
   .replace("import(root+'firebase-'+name+'.js')","Promise.resolve(mock)")
   .replace('return {menu,panel,saveLocal','return {connect,flush,choose,conflict,history,status,menu,panel,saveLocal');
 let server=null,versions={};
@@ -12,7 +11,7 @@ function device(name){
   const ctx={
     state:{profiles:[{id:'one',name,cls:'y',done:{},notes:{}}],builds:[]},
     localStorage:storage,sessionStorage:storage, A:{},KEY:'test',storageOk:true,lang:'de',ui:{},
-    navigator:{onLine:true},location:{protocol:'https:'},t:d=>d,confirm:()=>true,
+    navigator:{onLine:true},location:{protocol:'https:',hostname:'oez31.github.io'},t:d=>d,confirm:()=>true,
     dlg:{open:false,addEventListener(){}},addEventListener(){},show(){},boot(){},render(){},
     document:{activeElement:{matches:()=>false},querySelectorAll:()=>[],createElement:()=>({})},
     $:()=>({append:b=>ctx.entries.push(b)}),entries:[],Blob,queueMicrotask,

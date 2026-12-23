@@ -709,11 +709,16 @@ $('#file').onchange=async ev=>{
 addEventListener('storage',e=>{if(!cloud.linked()&&e.key===KEY&&e.newValue){try{state=JSON.parse(e.newValue);boot();render();}catch{}}});
 
 // Set only public Firebase Web App fields after deploying firestore.rules.
-const firebaseConfig = null;
+const firebaseConfig = {
+  apiKey: 'AIzaSyB0LPCIsSK0-NMJmt9BpX0LinYRbnBRX8g',
+  authDomain: 'terraria-tracker-554d7.firebaseapp.com',
+  projectId: 'terraria-tracker-554d7',
+  appId: '1:1027321504133:web:0bcbe63a0f74f8b3e6a4ec'
+};
 
 const cloud = (() => {
   let sdk, auth, db, user, ref, stop, record, remote, timer, error='', busy=false;
-  const active = () => location.protocol === 'https:' && !!firebaseConfig;
+  const active = () => location.protocol === 'https:' && location.hostname === 'oez31.github.io';
   const key = () => KEY + ':cloud:' + user.uid;
   const label = () => t('Cloud-Spielstand','Cloud save');
   const stamp = ms => new Date(ms).toLocaleString(lang);

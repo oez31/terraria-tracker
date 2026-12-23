@@ -27,7 +27,7 @@ window.receive=v=>{window.server=v;listener(snap(v))};
 def device(b,server=None,guest=False):
  page=b.new_page(viewport={'width':390,'height':844})
  page.on('pageerror',lambda e: errors.append(str(e)))
- body=html if guest else html.replace('const firebaseConfig = null;',mock+'const firebaseConfig = {};').replace("import(root+'firebase-'+name+'.js')","Promise.resolve(mock)")
+ body=html if guest else html.replace("const firebaseConfig =",mock+"const firebaseConfig =").replace("location.hostname === 'oez31.github.io'", "location.hostname === 'tracker.test'").replace("import(root+'firebase-'+name+'.js')","Promise.resolve(mock)")
  page.route('**/*',lambda route:route.fulfill(body=body,content_type='text/html') if route.request.resource_type=='document' else route.abort())
  page.goto('https://tracker.test/')
  page.evaluate('v=>window.server=v',server)
