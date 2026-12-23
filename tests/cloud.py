@@ -1,7 +1,7 @@
 """Run from repository root with Python Playwright and Chromium. No network."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import shutil,json
+import os
 html=Path('index.html').read_text()
 mock="""
 let listener;
@@ -40,7 +40,7 @@ def device(b,server=None,guest=False):
  return page
 errors=[]
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=shutil.which('chromium') if Path('/usr/lib/chromium/chromium').is_file() else None)
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
  guest=device(b,guest=True)
  guest.evaluate("p.name='Alt';save()")
  guest.reload()

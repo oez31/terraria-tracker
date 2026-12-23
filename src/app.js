@@ -367,7 +367,7 @@ const A={
   try:(id,n)=>{p.tries[id]=Math.max(0,(p.tries[id]||0)+ +n);save();render();},
   var:(k,n)=>{p.v[k]=((p.v[k]||0)+1)%+n;save();render();},vset:(id,k)=>{p.v[id]=+k;save();render();},
   style:v=>{p.build=v;save();render();},edit:()=>{ui.edit=!ui.edit;render();},
-  builds:buildsDlg,world:worldDlg,cloud:cloud.panel,
+  builds:buildsDlg,world:worldDlg,cloud:()=>cloud.panel(),
   use:id=>{p.cls=id;ui.edit=false;ui.sel=null;save();$('#dlg').close();render();say(t('Aktiver Build: ','Active build: ')+bmeta(id).n,{i:isrc(bmeta(id).i)});},
   fork:id=>{const src=state.builds.find(b=>b.id===id),b=src?src.base:id;const c={id:uid(),name:t('Mein ','My ')+bmeta(id).n,base:b,slots:JSON.parse(JSON.stringify(src?src.slots:G.B[b].map((_,i)=>presetSlots(b,i))))};state.builds.push(c);p.cls=c.id;ui.view='gear';ui.edit=true;save();$('#dlg').close();render();ask(t('Wie soll dein Build heißen?','Name your build'),c.name,v=>{c.name=v;save();render();});},
   blank:b=>{const c={id:uid(),name:t('Mein Build','My build'),base:b,slots:Array.from({length:10},()=>[[],[],[],[]])};state.builds.push(c);p.cls=c.id;ui.view='gear';ui.edit=true;save();$('#dlg').close();render();ask(t('Wie soll dein Build heißen?','Name your build'),c.name,v=>{c.name=v;save();render();});},
